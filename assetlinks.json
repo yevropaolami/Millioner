@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.yevropaolami.millioner",
+        "sha256_cert_fingerprints": ["DE:FE:5A:55:7B:CA:94:56:32:9B:9B:88:02:D9:DE:90:4B:DD:F7:F3:72:E1:03:B2:84:ED:B2:17:72:6F:A2:76"]
+      }
+    }]
