@@ -2,10 +2,10 @@
    Big question files are cache-first: they are downloaded once per release (when this file changes),
    so the game opens fast and does not re-download megabytes on every launch.
    The page itself is network-first with a timeout, so new releases still reach players. */
-const CACHE='yom-v454';
-const YOM_REL=367;
-const DATA=/\/(questions(-extra|-din)?|pack-[a-z_]+)\.js$/;
-const SHELL=['./','index.html','questions.js','questions-extra.js','questions-din.js','questions-din2.js','questions-din2b.js','questions-din3.js','manifest.webmanifest','icon-192.png','icon-512.png','favicon.png','apple-touch-icon.png','icon-maskable-512.png','privacy.html'];
+const CACHE='yom-v455';
+const YOM_REL=368;
+const DATA=/\/(questions-all|pack-[a-z_]+)\.js$/;
+const SHELL=['./','index.html','questions-all.js','questions-add.js','manifest.webmanifest','icon-192.png','icon-512.png','favicon.png','apple-touch-icon.png','icon-maskable-512.png','privacy.html'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'reload'}).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   const keys=await caches.keys();const old=keys.filter(x=>x!==CACHE);
